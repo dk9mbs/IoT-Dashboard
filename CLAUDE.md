@@ -38,6 +38,8 @@ API-Keys und MAC-Adressen prüfen.
   läuft als root; systemd-Dienste `iot-dashboard` und `iot-agents`.
 - `omada_syslog` gehört auf den Host, der die Omada-Syslogs empfängt.
 - `www_access` gehört auf den Host mit dem Webserver-Log (`/var/log/apache2/access.log`).
+- `energy_export` läuft auf `heiligenhafen`; braucht Zugriff auf die ioBroker-MariaDB
+  (192.168.2.14, Benutzer `iobroker` nur aus `192.168.2.%`).
 
 ## Fachliche Regeln
 
@@ -53,6 +55,10 @@ API-Keys und MAC-Adressen prüfen.
   omada_syslog, shelly_syslog, www_access, space_weather und disk_usage 2 (Add Sensor Value), watchdog 1 (No Action),
   notify 5 (Update Notification – setzt nur Meldungen auf `sent`/`failed`).
   Geschrieben wird nur noch über den Runner; gelesen wird weiterhin im Agenten.
+  Ausnahme `energy_export` (Ausgabetyp 1): überträgt Stundenverbräuche aus der
+  ioBroker-MariaDB selbst nach `iot_sensor_data` – Vorprüfung auf
+  `sys_row_id`, POST mit `__sys_row_id` (UUIDv5), 409 = schon vorhanden und
+  Vermerk in `export_transfer_log` gehören je Datensatz zusammen.
 - `mac` nur senden, wenn bekannt – **immer ohne Fallback**.
 - Als bekannt (z. B. WLAN-Score) zählen nur Geräte mit Status `active`.
 - „Neu“ = Status `new` aller Hersteller; „Offline“ nur Shellys.

@@ -1,0 +1,19 @@
+{
+  "database": {
+    "host": "192.168.2.10",
+    "port": 3306,
+    "user": "iobroker",
+    "password": "CHANGE_ME",
+    "database": "iobroker"
+  },
+  "namespace_uuid": "00000000-0000-0000-0000-000000000000",
+  "export_name": "energy_hourly",
+  "source_view": "v_export_energy_consumption",
+  "target_table": "iot_sensor_data",
+  "sensor_namespace": "iobroker.energy.hourly",
+  "buffer_hours": 1,
+  "export_from": "",
+  "max_records": 5000,
+  "max_consecutive_errors": 5,
+  "verify_tls": true
+}
