@@ -1,0 +1,6 @@
+{
+  "url": "https://www.hamqsl.com/solarxml.php",
+  "metrics": ["kindex", "aindex", "solarflux", "sunspots", "aurora", "solarwind", "magneticfield"],
+  "namespace": "com.hamqsl.solarxml.php",
+  "timeout": 30
+}
