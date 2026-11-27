@@ -55,3 +55,6 @@ agents/shelly_syslog/report*.json
 
 # Webserver-Access-Agent: Benachrichtigungs-Zustand (wird automatisch angelegt)
 agents/www_access/notify_state.json
+
+# MariaDB-Pruefung: Benachrichtigungs-Zustand (wird automatisch angelegt)
+agents/mariadb_check/state.json

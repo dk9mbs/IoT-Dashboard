@@ -1,0 +1,11 @@
+{
+  "host": "192.0.2.10",
+  "port": 3306,
+  "user": "monitor",
+  "password": "CHANGE_ME",
+  "timeout": 3,
+  "tls": true,
+  "tls_ca": "",
+  "name": "db1",
+  "namespace": "mariadb"
+}

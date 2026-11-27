@@ -38,6 +38,8 @@ API-Keys und MAC-Adressen prüfen.
   läuft als root; systemd-Dienste `iot-dashboard` und `iot-agents`.
 - `omada_syslog` gehört auf den Host, der die Omada-Syslogs empfängt.
 - `www_access` gehört auf den Host mit dem Webserver-Log (`/var/log/apache2/access.log`).
+- `mariadb_check` läuft auf einem separaten Prüfserver, nicht auf dem DB-Server
+  (Spezifikation `docs/mysql-remote-agent.md`).
 - `energy_export` läuft auf `heiligenhafen`; braucht Zugriff auf die ioBroker-MariaDB
   (192.168.2.14, Benutzer `iobroker` nur aus `192.168.2.%`).
 
@@ -52,7 +54,7 @@ API-Keys und MAC-Adressen prüfen.
 - Shellys fragt der Agent `shelly` per HTTP ab (setzt ebenfalls
   `last_scan_on`, dazu WLAN, Firmware, Update); nmap legt sie nur an.
 - Ausgabetypen: nmap 3 (Add/Update Device), shelly 4 (Update Device),
-  omada_syslog, shelly_syslog, www_access, space_weather, disk_usage und shelly_trv 2 (Add Sensor Value), watchdog 1 (No Action),
+  omada_syslog, shelly_syslog, www_access, space_weather, disk_usage, mariadb_check und shelly_trv 2 (Add Sensor Value), watchdog 1 (No Action),
   notify 5 (Update Notification – setzt nur Meldungen auf `sent`/`failed`).
   Geschrieben wird nur noch über den Runner; gelesen wird weiterhin im Agenten.
   Ausnahme `energy_export` (Ausgabetyp 1): überträgt Stundenverbräuche aus der
