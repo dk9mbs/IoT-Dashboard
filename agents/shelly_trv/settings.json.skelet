@@ -1,0 +1,7 @@
+{
+  "gateways": [],
+  "metrics": ["current_C", "target_C", "battery"],
+  "max_age_minutes": 30,
+  "namespace": "shelly.blutrv",
+  "timeout": 5
+}
